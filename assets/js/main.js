@@ -9,7 +9,7 @@ function setTheme(t) {
   root.dataset.theme = t;
   try { localStorage.setItem("theme", t); } catch (e) {}
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = t === "light" ? "#f3f2ed" : "#0b0b0a";
+  if (meta) meta.content = t === "light" ? "#ffffff" : "#0d1117";
   window.dispatchEvent(new Event("themechange"));
 }
 document.querySelectorAll("[data-theme-toggle]").forEach((btn) =>

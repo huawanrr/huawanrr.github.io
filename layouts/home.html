@@ -12,7 +12,7 @@
     <dl class="hero-meta mono reveal">
       <div><dt>Location</dt><dd>{{ $p.hero.location }}</dd></div>
       <div><dt>Local time</dt><dd data-clock="{{ $p.hero.timezone }}">--:--:--</dd></div>
-      <div><dt>Status</dt><dd><span class="pulse" aria-hidden="true"></span>{{ $p.hero.status }}</dd></div>
+      <div><dt>School</dt><dd>{{ $p.hero.school }}</dd></div>
     </dl>
 
     <div class="hero-links reveal">
@@ -49,21 +49,19 @@
       <span class="sec-no mono">02</span>
       <h2>项目<small class="mono">Projects</small></h2>
     </header>
-    <ol class="sec-body rows">
+    {{ $colors := dict "Python" "#3572A5" "C++" "#f34b7d" "CSS" "#563d7c" "HTML" "#e34c26" "Jupyter Notebook" "#DA5B0B" "Cuda" "#3A4E3A" }}
+    <div class="sec-body cards">
       {{ range $i, $pr := $p.projects }}
-      <li class="reveal">
-        {{ if $pr.url }}<a class="row" href="{{ $pr.url }}" target="_blank" rel="noopener">{{ else }}<div class="row">{{ end }}
-          <span class="row-no mono">{{ printf "%02d" (add $i 1) }}</span>
-          <span class="row-main">
-            <span class="row-title">{{ $pr.name }}</span>
-            <span class="row-desc">{{ $pr.desc }}</span>
-          </span>
-          <span class="row-tags mono">{{ range $pr.tags }}<span>{{ . }}</span>{{ end }}</span>
-          <span class="row-end mono">{{ $pr.year }}{{ if $pr.url }}<span class="arrow" aria-hidden="true">↗</span>{{ end }}</span>
-        {{ if $pr.url }}</a>{{ else }}</div>{{ end }}
-      </li>
+      {{ if $pr.url }}<a class="card reveal" href="{{ $pr.url }}" target="_blank" rel="noopener">{{ else }}<div class="card reveal">{{ end }}
+        <div class="card-top"><span class="card-no mono">{{ printf "%02d" (add $i 1) }}</span><span class="card-title">{{ $pr.name }}</span></div>
+        <p class="card-desc">{{ $pr.desc }}</p>
+        <div class="card-foot mono">
+          {{ with $pr.lang }}<span class="card-lang" style="{{ printf "--lang: %s" (index $colors . | default "#6e7681") | safeCSS }}">{{ . }}</span>{{ else }}<span>—</span>{{ end }}
+          {{ if $pr.url }}<span class="arrow" aria-hidden="true">↗</span>{{ end }}
+        </div>
+      {{ if $pr.url }}</a>{{ else }}</div>{{ end }}
       {{ end }}
-    </ol>
+    </div>
   </div>
 </section>
 
@@ -100,9 +98,15 @@
     <div class="sec-body reveal">
       <p class="contact-title">{{ $p.contact.title }}</p>
       <p class="contact-text">{{ $p.contact.text }}</p>
+      {{ if $p.contact.email }}
       <a class="contact-mail" href="mailto:{{ $p.contact.email }}">
         <span>{{ $p.contact.email }}</span><span class="arrow" aria-hidden="true">↗</span>
       </a>
+      {{ else if $p.contact.link }}
+      <a class="contact-mail" href="{{ $p.contact.link.url }}" target="_blank" rel="noopener">
+        <span>{{ $p.contact.link.label }}</span><span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      {{ end }}
       <ul class="social mono">
         {{ range $p.social }}
         <li><a href="{{ .url | relURL }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .name }} <span aria-hidden="true">↗</span></a></li>

@@ -12,14 +12,14 @@
 
 ## 改内容
 
-所有文字都在 [`hugo.yaml`](hugo.yaml) 的 `params` 里，标 `TODO` 的是占位符。
+所有文字都在 [`hugo.yaml`](hugo.yaml) 的 `params` 里。
 
 | 区块 | 字段 |
 | --- | --- |
-| 首屏 | `params.hero`（名字、一句话介绍、所在地、时区、状态） |
+| 首屏 | `params.hero`（名字、一句话介绍、所在地、时区、学校） |
 | 关于 | `params.about`（支持 Markdown）、`params.now` |
-| 项目 | `params.projects`（`name / desc / tags / year / url`） |
-| 联系 | `params.contact`、`params.social` |
+| 项目 | `params.projects`（`name / desc / lang / url`） |
+| 联系 | `params.contact`（`email` 留空时显示 `link`）、`params.social` |
 
 ## 写笔记
 

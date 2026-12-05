@@ -16,53 +16,57 @@ taxonomies:
   tag: tags
 
 # ------------------------------------------------------------------
-#  站点内容都在这里改。标了 TODO 的是占位文字，换成你自己的。
+#  站点内容都在这里改。
 # ------------------------------------------------------------------
 params:
   author: "huawan"
-  description: "TODO：一句话描述这个网站，会显示在搜索结果和分享卡片里。"
+  description: "huawan 的个人网站：LLM 推理系统、GPU 算子与技术笔记。"
 
   hero:
     kicker: "Hello, I'm"
     name: "huawan"
-    tagline: "TODO：一句话介绍自己——你在做什么，关心什么。"
+    tagline: "AI 系统 · LLM 推理 · 算子与调度"
     location: "Jinan, China"
     timezone: "Asia/Shanghai"
-    status: "TODO：当前状态，例如 Open to internships"
+    school: "SDUFE"
 
   about: |
-    TODO：第一段，简单介绍你是谁、在哪里、做什么方向。
+    你好，我是 huawan，山东财经大学的学生。
 
-    TODO：第二段，你喜欢解决什么样的问题，或者最近在研究的东西。
+    我关注 LLM 推理系统：推理引擎怎样调度请求、算子怎样写得更快，以及怎样让模型在国产 GPU（MetaX）上跑起来、跑得好。这里放我的项目和学习笔记。
 
   # 右侧的“现在”列表，可增删
   now:
-    - "TODO：正在学习的东西"
-    - "TODO：正在做的项目"
-    - "TODO：正在读的书 / 论文"
+    - "在 4×MetaX C500 上做 Gemma 4 推理实验"
+    - "整理《多范式 GPU 算子开发实战》书稿"
+    - "读 vLLM / nano-vllm 源码"
 
   # 项目列表，可增删；url 为空时不显示链接
   projects:
-    - name: "Project One"
-      desc: "TODO：一句话说明这个项目解决什么问题。"
-      tags: ["Tag", "Tag"]
-      year: "2026"
-      url: ""
-    - name: "Project Two"
-      desc: "TODO：一句话说明这个项目解决什么问题。"
-      tags: ["Tag", "Tag"]
-      year: "2026"
-      url: ""
-    - name: "Project Three"
-      desc: "TODO：一句话说明这个项目解决什么问题。"
-      tags: ["Tag"]
-      year: "2025"
-      url: ""
+    - name: "MetaX-InferLab"
+      desc: "4×MetaX C500 上的 Gemma 4 推理实验、复现脚本与实测记录"
+      lang: "Python"
+      url: "https://github.com/huawanrr/MetaX-InferLab"
+    - name: "nano-vllm101"
+      desc: "从零实现的轻量 vLLM 推理引擎，含前缀缓存与张量并行"
+      lang: "Python"
+      url: "https://github.com/huawanrr/nano-vllm101"
+    - name: "multi-paradigm-operator"
+      desc: "多范式 GPU 算子开发实战书稿（MACA C++ / TileLang / 九齿）"
+      lang: ""
+      url: "https://github.com/huawanrr/multi-paradigm-operator"
+    - name: "huawanrr.github.io"
+      desc: "个人网站与技术笔记，Hugo 自写主题"
+      lang: "CSS"
+      url: "https://github.com/huawanrr/huawanrr.github.io"
 
   contact:
     title: "Let's talk."
-    text: "TODO：一句邀请联系的话。"
-    email: "hello@example.com"   # TODO：换成你的邮箱
+    text: "欢迎在 GitHub 上交流，或者给我的仓库提 issue。"
+    email: ""
+    link:
+      label: "github.com/huawanrr"
+      url: "https://github.com/huawanrr"
 
   social:
     - {name: "GitHub", url: "https://github.com/huawanrr"}
