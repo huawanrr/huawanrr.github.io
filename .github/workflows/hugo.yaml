@@ -1,4 +1,4 @@
-name: Build and deploy blog
+name: Build and deploy site
 
 on:
   push:
@@ -25,7 +25,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          submodules: recursive
           fetch-depth: 0
       - name: Install Hugo
         run: |

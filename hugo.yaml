@@ -1,63 +1,75 @@
 baseURL: "https://huawanrr.github.io/"
-title: "huawan 的技术笔记"
-theme: "PaperMod"
+title: "huawan"
 locale: "zh-CN"
-defaultContentLanguage: "zh"
-defaultContentLanguageInSubdir: true
 hasCJKLanguage: true
 enableRobotsTXT: true
 enableEmoji: true
+
 pagination:
-  pagerSize: 10
-languages:
-  zh:
-    label: "中文"
-    locale: "zh-CN"
-    weight: 1
-    title: "huawan 的技术笔记"
-    menu:
-      main:
-        - {name: "文章", url: "/zh/posts/", weight: 10}
-        - {name: "关于我", url: "/zh/about/", weight: 20}
-        - {name: "归档", url: "/zh/archives/", weight: 30}
-        - {name: "搜索", url: "/zh/search/", weight: 40}
-        - {name: "标签", url: "/zh/tags/", weight: 50}
+  pagerSize: 20
+
 outputs:
-  home: [HTML, RSS, JSON]
+  home: [HTML, RSS]
+  section: [HTML, RSS]
+
+taxonomies:
+  tag: tags
+
+# ------------------------------------------------------------------
+#  站点内容都在这里改。标了 TODO 的是占位文字，换成你自己的。
+# ------------------------------------------------------------------
 params:
-  env: "production"
-  description: "记录代码阅读、学习笔记和工程实践。"
   author: "huawan"
-  defaultTheme: "light"
-  assets:
-    favicon: "/favicon.svg"
-    favicon16x16: "/icon-16.png"
-    favicon32x32: "/icon-32.png"
-    apple_touch_icon: "/icon-180.png"
-    safari_pinned_tab: "/favicon.svg"
-  DateFormat: "2006年1月2日"
-  mainSections: ["posts"]
-  ShowReadingTime: true
-  ShowShareButtons: false
-  ShowPostNavLinks: true
-  ShowBreadCrumbs: true
-  ShowCodeCopyButtons: true
-  ShowToc: true
-  TocOpen: true
-  comments: false
-  hideSummary: false
-  homeInfoParams:
-    Title: "把问题想清楚，把代码读明白。"
-    Content: "记录学习过程中的理解、实践与复盘。"
-  socialIcons:
-    - {name: "github", url: "https://github.com/huawanrr"}
-    - {name: "rss", url: "/zh/index.xml"}
-  fuseOpts:
-    isCaseSensitive: false
-    shouldSort: true
-    minMatchCharLength: 1
-    threshold: 0.4
-    keys: ["title", "permalink", "summary", "content"]
+  description: "TODO：一句话描述这个网站，会显示在搜索结果和分享卡片里。"
+
+  hero:
+    kicker: "Hello, I'm"
+    name: "huawan"
+    tagline: "TODO：一句话介绍自己——你在做什么，关心什么。"
+    location: "Jinan, China"
+    timezone: "Asia/Shanghai"
+    status: "TODO：当前状态，例如 Open to internships"
+
+  about: |
+    TODO：第一段，简单介绍你是谁、在哪里、做什么方向。
+
+    TODO：第二段，你喜欢解决什么样的问题，或者最近在研究的东西。
+
+  # 右侧的“现在”列表，可增删
+  now:
+    - "TODO：正在学习的东西"
+    - "TODO：正在做的项目"
+    - "TODO：正在读的书 / 论文"
+
+  # 项目列表，可增删；url 为空时不显示链接
+  projects:
+    - name: "Project One"
+      desc: "TODO：一句话说明这个项目解决什么问题。"
+      tags: ["Tag", "Tag"]
+      year: "2026"
+      url: ""
+    - name: "Project Two"
+      desc: "TODO：一句话说明这个项目解决什么问题。"
+      tags: ["Tag", "Tag"]
+      year: "2026"
+      url: ""
+    - name: "Project Three"
+      desc: "TODO：一句话说明这个项目解决什么问题。"
+      tags: ["Tag"]
+      year: "2025"
+      url: ""
+
+  contact:
+    title: "Let's talk."
+    text: "TODO：一句邀请联系的话。"
+    email: "hello@example.com"   # TODO：换成你的邮箱
+
+  social:
+    - {name: "GitHub", url: "https://github.com/huawanrr"}
+    - {name: "RSS", url: "/notes/index.xml"}
+
+  homeNotesCount: 5
+
 markup:
   highlight:
     noClasses: false
@@ -66,6 +78,6 @@ markup:
   goldmark:
     renderer:
       unsafe: false
-caches:
-  images:
-    dir: ":cacheDir/images"
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3

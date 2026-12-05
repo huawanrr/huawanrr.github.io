@@ -1,98 +1,64 @@
-# huawan 的技术笔记
+# huawan · personal site
 
-博客：**https://huawanrr.github.io/zh/**
+**https://huawanrr.github.io/**
 
-使用 Hugo + PaperMod + GitHub Pages。推送到 `main` 后，GitHub Actions 自动构建并发布。
+个人主页 + 技术笔记。Hugo 自写模板，没有主题依赖。推送到 `main` 后由 GitHub Actions 构建并发布。
 
-外观采用简洁的英伦书刊风格：暖白纸色、衬线标题、细线分隔和少量酒红点缀。默认浅色，可手动切换深色。
+- 深色 / 浅色两套配色，单一强调色，等宽字体做点缀
+- 首屏是可交互的点阵：鼠标附近的点会被推开、点亮，点击会发出冲击波
+- 名字解码动画、本地时钟、滚动渐显、代码一键复制
+- 开启“减少动态效果”的系统会自动关掉所有动画
+- 无外部字体、无第三方脚本，JS 约 5 KB
 
-## 直接在 GitHub 发文章
+## 改内容
 
-1. 打开仓库 `content/posts` 目录，选择 **Add file → Create new file**。
-2. 文件名填写 `my-first-post/index.md`（每篇文章一个独立目录）。
-3. 填入下面的内容，修改标题、日期、标签和正文。
-4. 点击 **Commit changes**，等待 Actions 显示绿色。通常几分钟后博客就会更新。
+所有文字都在 [`hugo.yaml`](hugo.yaml) 的 `params` 里，标 `TODO` 的是占位符。
+
+| 区块 | 字段 |
+| --- | --- |
+| 首屏 | `params.hero`（名字、一句话介绍、所在地、时区、状态） |
+| 关于 | `params.about`（支持 Markdown）、`params.now` |
+| 项目 | `params.projects`（`name / desc / tags / year / url`） |
+| 联系 | `params.contact`、`params.social` |
+
+## 写笔记
+
+在 `content/notes/` 下新建 `文件夹名/index.md`：
 
 ```markdown
 ---
-title: "我的第一篇技术笔记"
-date: 2026-10-19T17:00:00+08:00
-draft: false
-description: "一句话概括这篇文章。"
-tags: ["Python", "学习笔记"]
-categories: ["编程"]
+title: "标题"
+date: 2026-12-04T20:00:00+08:00
+description: "一句话概括。"
+tags: ["Python"]
 ---
 
-## 要解决的问题
-
-写下你的问题。
-
-## 思路与实践
-
-写下分析、代码和实验过程。
-
-## 结果与复盘
-
-写下结果、结论和未验证的部分。
+正文……
 ```
 
-**注意：** 日期填写实际发布日期，未来日期的文章默认不会发布；`draft: true` 的文章也不会发布。文件夹名使用英文、数字和短横线，发布后尽量保持不变。
-
-### 放图片
-
-把图片上传到文章所在目录，例如 `content/posts/my-first-post/figure.png`，正文写 `![图片说明](figure.png)`。
-
-### 修改已有文章
-
-打开文章的 `index.md`，点击铅笔图标编辑并提交即可。标签、归档、搜索和 RSS 都会自动更新。
-
-## 修改博客资料
-
-| 要修改的内容 | 文件 |
-| --- | --- |
-| 站名、首页介绍、菜单、GitHub 链接 | `hugo.yaml` |
-| 关于我 | `content/about.md` |
-| 文章 | `content/posts/` |
-| 字体、间距等样式 | `assets/css/extended/custom.css` |
-| 书刊报头、导航和主题切换按钮 | `layouts/_partials/header.html` |
-| 自动部署 | `.github/workflows/hugo.yaml` |
+图片放在同一文件夹，正文写 `![说明](figure.png)`。超过 400 字的文章自动显示目录，可用 `toc: false` 关闭。
 
 ## 本地预览
 
-安装 [Hugo](https://gohugo.io/installation/)（工作流固定使用 0.168.0）。
-
 ```bash
-git clone --recurse-submodules https://github.com/huawanrr/huawanrr.github.io.git
-cd huawanrr.github.io
-hugo server -D
+hugo server        # http://localhost:1313
+hugo --gc --minify # 输出到 public/
 ```
 
-打开终端显示的地址。本地 `-D` 模式会显示草稿，线上不会。
+工作流固定使用 Hugo 0.168.0（extended）。
 
-新建草稿：
+## 文件结构
 
-```bash
-hugo new content posts/my-new-post/index.md
+```
+layouts/
+  baseof.html        页面骨架
+  home.html          首页
+  list.html          笔记列表 / 标签页
+  single.html        笔记正文
+  404.html
+  _partials/         head / header / footer / note-row
+assets/css/main.css  全部样式（颜色变量在文件开头）
+assets/js/main.js    全部交互
 ```
 
-发布前改成 `draft: false`，然后提交并推送。
-
-```bash
-git add .
-git commit -m "Add a new post"
-git push
-```
-
-只构建：`hugo --gc --minify`，生成目录是 `public/`，不需要提交。
-
-## 部署设置
-
-GitHub 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
-
-如果构建失败，查看仓库的 **Actions** 标签。不要把源码直接当作静态 HTML 发布。
-
-## 主题
-
-[PaperMod](https://github.com/adityatelange/hugo-PaperMod) 通过 Git submodule 固定在一个提交；许可证在 `themes/PaperMod/LICENSE`。初始化时只写入开站文章。
-
-更新主题前先预览检查：`git submodule update --remote themes/PaperMod`。
+改强调色：修改 `main.css` 里的 `--accent` 和 `--dot-accent`。

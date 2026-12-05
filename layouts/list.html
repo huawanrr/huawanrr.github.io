@@ -1,0 +1,37 @@
+{{ define "main" }}
+<section class="page-head">
+  <canvas class="hero-field" data-field aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="kicker mono reveal"><span class="kicker-line"></span>
+      {{- if eq .Kind "term" }}Tag{{ else if eq .Kind "taxonomy" }}Index{{ else }}Archive{{ end -}}
+    </p>
+    <h1 class="page-title" data-scramble="{{ .Title }}">{{ .Title }}</h1>
+    {{ with .Description }}<p class="page-desc reveal">{{ . }}</p>{{ end }}
+    <p class="page-count mono reveal">{{ len .Pages }} {{ if eq .Kind "taxonomy" }}tags{{ else }}entries{{ end }}
+      {{- if eq .Kind "section" }} · <a href="{{ "/tags/" | relURL }}">按标签浏览</a>{{ end }}</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    {{ if eq .Kind "taxonomy" }}
+      <ul class="tag-cloud mono">
+        {{ range .Data.Terms.ByCount }}
+        <li><a href="{{ .Page.RelPermalink }}">#{{ .Page.Title }}<sup>{{ .Count }}</sup></a></li>
+        {{ end }}
+      </ul>
+    {{ else }}
+      {{ range .Pages.GroupByDate "2006" }}
+      <div class="year-group">
+        <h2 class="year mono reveal">{{ .Key }}<span>{{ len .Pages }}</span></h2>
+        <ol class="rows">
+          {{ range .Pages }}<li class="reveal">{{ partial "note-row.html" . }}</li>{{ end }}
+        </ol>
+      </div>
+      {{ else }}
+      <p class="empty mono">还没有内容。</p>
+      {{ end }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}

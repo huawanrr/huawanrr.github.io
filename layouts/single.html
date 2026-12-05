@@ -1,0 +1,33 @@
+{{ define "main" }}
+<article class="post">
+  <header class="post-head">
+    <div class="wrap wrap--narrow">
+      <a class="back mono" href="{{ with .Parent }}{{ .RelPermalink }}{{ else }}{{ "/" | relURL }}{{ end }}">← {{ with .Parent }}{{ .Title }}{{ else }}首页{{ end }}</a>
+      <h1 class="post-title">{{ .Title }}</h1>
+      {{ with .Description }}<p class="post-desc">{{ . }}</p>{{ end }}
+      <p class="post-meta mono">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+        <span>·</span><span>{{ .ReadingTime }} min read</span>
+        {{ with .Params.tags }}<span>·</span>{{ range . }}<a href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">#{{ . }}</a>{{ end }}{{ end }}
+      </p>
+    </div>
+  </header>
+
+  <div class="wrap wrap--narrow post-layout">
+    {{ if and (gt .WordCount 400) (ne .Params.toc false) }}
+    {{ with .TableOfContents }}{{ if ne . `<nav id="TableOfContents"></nav>` }}
+    <details class="toc mono" open>
+      <summary>目录</summary>
+      {{ . }}
+    </details>
+    {{ end }}{{ end }}
+    {{ end }}
+    <div class="prose">{{ .Content }}</div>
+  </div>
+
+  <nav class="wrap wrap--narrow post-nav mono" aria-label="上一篇 / 下一篇">
+    {{ with .PrevInSection }}<a class="prev" href="{{ .RelPermalink }}"><small>← 较新</small><span>{{ .Title }}</span></a>{{ else }}<span></span>{{ end }}
+    {{ with .NextInSection }}<a class="next" href="{{ .RelPermalink }}"><small>较早 →</small><span>{{ .Title }}</span></a>{{ end }}
+  </nav>
+</article>
+{{ end }}

@@ -1,0 +1,114 @@
+{{ define "main" }}
+{{ $p := site.Params }}
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <canvas class="hero-field" data-field aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <p class="kicker mono reveal"><span class="kicker-line"></span>{{ $p.hero.kicker }}</p>
+    <h1 class="hero-name" data-scramble="{{ $p.hero.name }}">{{ $p.hero.name }}<span class="hero-dot">.</span></h1>
+    <p class="hero-tagline reveal">{{ $p.hero.tagline }}</p>
+
+    <dl class="hero-meta mono reveal">
+      <div><dt>Location</dt><dd>{{ $p.hero.location }}</dd></div>
+      <div><dt>Local time</dt><dd data-clock="{{ $p.hero.timezone }}">--:--:--</dd></div>
+      <div><dt>Status</dt><dd><span class="pulse" aria-hidden="true"></span>{{ $p.hero.status }}</dd></div>
+    </dl>
+
+    <div class="hero-links reveal">
+      <a class="btn btn-solid" href="#projects">看看项目 <span aria-hidden="true">↓</span></a>
+      <a class="btn" href="{{ "/notes/" | relURL }}">读笔记 <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <a class="scroll-cue mono" href="#about" aria-label="向下滚动"><span></span>scroll</a>
+</section>
+
+<!-- ============ 01 ABOUT ============ -->
+<section class="section" id="about">
+  <div class="wrap grid">
+    <header class="sec-head reveal">
+      <span class="sec-no mono">01</span>
+      <h2>关于<small class="mono">About</small></h2>
+    </header>
+    <div class="sec-body about reveal">
+      <div class="prose about-text">{{ $p.about | markdownify }}</div>
+      {{ with $p.now }}
+      <aside class="now">
+        <p class="now-title mono"><span class="pulse" aria-hidden="true"></span>Now</p>
+        <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+      </aside>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 PROJECTS ============ -->
+<section class="section" id="projects">
+  <div class="wrap grid">
+    <header class="sec-head reveal">
+      <span class="sec-no mono">02</span>
+      <h2>项目<small class="mono">Projects</small></h2>
+    </header>
+    <ol class="sec-body rows">
+      {{ range $i, $pr := $p.projects }}
+      <li class="reveal">
+        {{ if $pr.url }}<a class="row" href="{{ $pr.url }}" target="_blank" rel="noopener">{{ else }}<div class="row">{{ end }}
+          <span class="row-no mono">{{ printf "%02d" (add $i 1) }}</span>
+          <span class="row-main">
+            <span class="row-title">{{ $pr.name }}</span>
+            <span class="row-desc">{{ $pr.desc }}</span>
+          </span>
+          <span class="row-tags mono">{{ range $pr.tags }}<span>{{ . }}</span>{{ end }}</span>
+          <span class="row-end mono">{{ $pr.year }}{{ if $pr.url }}<span class="arrow" aria-hidden="true">↗</span>{{ end }}</span>
+        {{ if $pr.url }}</a>{{ else }}</div>{{ end }}
+      </li>
+      {{ end }}
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 03 NOTES ============ -->
+<section class="section" id="notes">
+  <div class="wrap grid">
+    <header class="sec-head reveal">
+      <span class="sec-no mono">03</span>
+      <h2>笔记<small class="mono">Notes</small></h2>
+    </header>
+    <div class="sec-body">
+      {{ $notes := where site.RegularPages "Section" "notes" }}
+      {{ if $notes }}
+      <ol class="rows">
+        {{ range first ($p.homeNotesCount | default 5) $notes }}
+        <li class="reveal">{{ partial "note-row.html" . }}</li>
+        {{ end }}
+      </ol>
+      <a class="more mono reveal" href="{{ "/notes/" | relURL }}">全部笔记（{{ len $notes }}）<span aria-hidden="true">→</span></a>
+      {{ else }}
+      <p class="empty mono">还没有笔记。</p>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 CONTACT ============ -->
+<section class="section contact" id="contact">
+  <div class="wrap grid">
+    <header class="sec-head reveal">
+      <span class="sec-no mono">04</span>
+      <h2>联系<small class="mono">Contact</small></h2>
+    </header>
+    <div class="sec-body reveal">
+      <p class="contact-title">{{ $p.contact.title }}</p>
+      <p class="contact-text">{{ $p.contact.text }}</p>
+      <a class="contact-mail" href="mailto:{{ $p.contact.email }}">
+        <span>{{ $p.contact.email }}</span><span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <ul class="social mono">
+        {{ range $p.social }}
+        <li><a href="{{ .url | relURL }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .name }} <span aria-hidden="true">↗</span></a></li>
+        {{ end }}
+      </ul>
+    </div>
+  </div>
+</section>
+{{ end }}
